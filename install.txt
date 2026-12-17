@@ -1,0 +1,73 @@
+DanceVision | Getting started
+
+Compare a reference dance video with your own take. Play both clips side
+by side, see where poses and timing differ, and replay a section to practice.
+Your videos and results stay on your computer.
+
+
+What you need
+
+Use macOS or Linux. Windows is currently unsupported. Standard analysis
+runs on the CPU, so you don't need a dedicated graphics card.
+
+Install Python 3.11 or 3.12, Node.js 24.15 or newer in the 24.x series
+(with npm), and FFmpeg (including ffprobe). You'll need internet access
+during setup to download packages and the default pose models.
+
+
+Install once
+
+Clone the repository or download and unzip it. Open a terminal in the
+folder containing start.sh and run this command.
+
+    ./scripts/setup.sh
+
+Wait for "Setup complete" before starting the app.
+
+
+Start DanceVision
+
+Run this command from the same folder each time you want to use the app.
+
+    ./start.sh --open
+
+If your browser doesn't open, go to http://127.0.0.1:8000
+Keep the terminal open while you work. Press Ctrl+C there to stop the app.
+
+
+Try your first comparison
+
+1. Choose "Start a project" and give the routine a name.
+2. In Setup, add the reference video and your take. Start with short clips
+   of the same section, with the dancer's whole body in view.
+3. If needed, use "Trim video" on each clip and save the trims. For a group
+   video, pause on a clear frame, choose "Select dancer", draw a box around
+   the dancer and save the selection.
+4. Leave "Thorough analysis" unchecked for your first run. Choose
+   "Analyze & compare", then open Coaching to review and replay a moment.
+
+You can reopen saved results under Comparisons. Thorough analysis checks
+every frame and takes longer. Optional tools like SAM 3 and GVHMR require
+separate setup and aren't needed for your first comparison.
+
+
+Troubleshooting
+
+If you see "Permission denied" after unzipping, run this and try again.
+
+    chmod +x start.sh scripts/*.sh
+
+If setup reports a missing tool, install it, open a new terminal in the
+project folder and run ./scripts/setup.sh again.
+
+
+Keep your files private
+
+The data/ folder holds your videos, project database, results and models.
+Keep it out of shared copies of the app.
+
+If you plan to commit changes, this repository has no shared .gitignore.
+Run this once in your clone before staging files to exclude local data,
+environment files and common build folders.
+
+    printf '%s\n' /data/ .venv/ node_modules/ dist/ .env '.env.*' >> .git/info/exclude
